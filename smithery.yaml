@@ -1,0 +1,25 @@
+# Smithery configuration for the cloudmail email MCP server.
+# https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: [cloudmailUrl, cloudmailToken]
+    properties:
+      cloudmailUrl:
+        type: string
+        title: cloudmail URL
+        description: Your cloudmail deployment, for example https://mail.example.com
+      cloudmailToken:
+        type: string
+        title: cloudmail API token
+        description: API token (ttk_...) from Settings > Account & security > API tokens
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'cloudmail-mcp'],
+      env: { CLOUDMAIL_URL: config.cloudmailUrl, CLOUDMAIL_TOKEN: config.cloudmailToken }
+    })
+  exampleConfig:
+    cloudmailUrl: https://mail.example.com
+    cloudmailToken: ttk_your_token

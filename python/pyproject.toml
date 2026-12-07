@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cloudmail-mcp"
+dynamic = ["version"]
+description = "Email MCP server to send and receive email from Claude, Cursor, VS Code and any MCP client, on your own domain with cloudmail. Sends wait for your approval."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "cloudmail" }]
+keywords = ["mcp", "mcp-server", "email-mcp", "email-mcp-server", "send-email", "receive-email", "email", "inbox", "model-context-protocol", "claude", "cursor", "ai-agent", "agent-inbox", "cloudflare", "self-hosted", "cloudmail"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Email",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://trycloudmail.com/features/email-mcp-server"
+Documentation = "https://github.com/cloudmail-hq/email-mcp-server#readme"
+Source = "https://github.com/cloudmail-hq/email-mcp-server"
+Issues = "https://github.com/cloudmail-hq/email-mcp-server/issues"
+"Live demo" = "https://demo.trycloudmail.com"
+Pricing = "https://trycloudmail.com/pricing"
+
+[project.scripts]
+cloudmail-mcp = "cloudmail_mcp.server:main"
+
+[tool.hatch.version]
+path = "src/cloudmail_mcp/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cloudmail_mcp"]

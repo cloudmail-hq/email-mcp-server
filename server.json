@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cloudmail-hq/email-mcp-server",
+  "title": "cloudmail Email MCP Server",
+  "description": "Send and receive email on your own domain from any AI agent. Sends wait for your approval.",
+  "version": "1.0.0",
+  "websiteUrl": "https://trycloudmail.com/features/email-mcp-server",
+  "repository": { "url": "https://github.com/cloudmail-hq/email-mcp-server", "source": "github" },
+  "icons": [{ "src": "https://raw.githubusercontent.com/cloudmail-hq/email-mcp-server/main/logo.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "cloudmail-mcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "CLOUDMAIL_URL", "description": "Your cloudmail deployment, for example https://mail.example.com", "isRequired": true, "format": "string" },
+        { "name": "CLOUDMAIL_TOKEN", "description": "API token (ttk_...) from Settings > Account & security > API tokens", "isRequired": true, "isSecret": true, "format": "string" }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "cloudmail-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "CLOUDMAIL_URL", "description": "Your cloudmail deployment, for example https://mail.example.com", "isRequired": true, "format": "string" },
+        { "name": "CLOUDMAIL_TOKEN", "description": "API token (ttk_...) from Settings > Account & security > API tokens", "isRequired": true, "isSecret": true, "format": "string" }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{domain}/mcp",
+      "variables": {
+        "domain": { "description": "Host name of your cloudmail deployment, without https:// (for example mail.example.com).", "isRequired": true, "format": "string", "placeholder": "mail.example.com" }
+      }
+    }
+  ]
+}

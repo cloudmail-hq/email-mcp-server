@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cloudmail": {
+      "command": "npx",
+      "args": ["-y", "cloudmail-mcp"],
+      "env": { "CLOUDMAIL_URL": "${CLOUDMAIL_URL}", "CLOUDMAIL_TOKEN": "${CLOUDMAIL_TOKEN}" },
+      "disabled": false
+    }
+  }
+}

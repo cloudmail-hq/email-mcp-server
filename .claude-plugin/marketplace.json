@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cloudmail-email",
+  "description": "cloudmail email MCP server for Claude Code: send and receive email on your own domain.",
+  "owner": { "name": "cloudmail", "url": "https://trycloudmail.com" },
+  "plugins": [
+    {
+      "name": "cloudmail-email",
+      "source": "./",
+      "description": "Send and receive email on your own domain: read, search, draft, send, reply, forward and schedule, with sends held for approval.",
+      "category": "productivity",
+      "tags": ["mcp", "email", "inbox", "productivity"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "cloudmail-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.cloudmail-hq/email-mcp-server",
+  "description": "Email MCP server for sending and receiving email from Claude, Cursor, VS Code, Kiro and any MCP client: read, search, draft, send, reply, forward and schedule mail on your own domain with cloudmail, with sends held for your approval.",
+  "type": "module",
+  "bin": { "cloudmail-mcp": "bin/cloudmail-mcp.js" },
+  "files": ["bin", "snapshot", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "mcp-server", "email-mcp", "email-mcp-server", "mail-mcp", "send-email", "receive-email", "email", "inbox", "smtp-alternative", "model-context-protocol", "claude", "claude-desktop", "claude-code", "cursor", "vscode", "kiro", "windsurf", "cline", "ai-agent", "ai-email", "agent-inbox", "email-automation", "email-api", "cloudflare", "cloudflare-email", "self-hosted", "custom-domain-email", "gmail-alternative", "google-workspace-alternative", "cloudmail"],
+  "license": "MIT",
+  "author": "cloudmail (https://trycloudmail.com)",
+  "homepage": "https://trycloudmail.com/features/email-mcp-server",
+  "repository": { "type": "git", "url": "git+https://github.com/cloudmail-hq/email-mcp-server.git" },
+  "bugs": { "url": "https://github.com/cloudmail-hq/email-mcp-server/issues" },
+  "funding": "https://trycloudmail.com/pricing"
+}

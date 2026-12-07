@@ -1,0 +1,79 @@
+name: Release
+
+# Publishes whatever version the registries do not have yet:
+#   npm   cloudmail-mcp        (trusted publishing, provenance)
+#   PyPI  cloudmail-mcp        (trusted publishing)
+#   MCP   io.github.cloudmail-hq/email-mcp-server (GitHub Actions OIDC)
+# To release: bump package.json, python/src/cloudmail_mcp/_version.py and
+# server.json (all three equal), then merge to main.
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json, python/src/cloudmail_mcp/_version.py, server.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Publish if new
+        run: |
+          set -euo pipefail
+          v="$(node -p 'require("./package.json").version')"
+          if npm view "cloudmail-mcp@$v" version >/dev/null 2>&1; then echo "npm $v already published"; exit 0; fi
+          npm test
+          npx -y npm@11 publish --provenance --access public
+
+  pypi:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build if new
+        id: b
+        run: |
+          set -euo pipefail
+          v="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' python/src/cloudmail_mcp/_version.py)"
+          code="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/cloudmail-mcp/$v/json")"
+          if [ "$code" = "200" ]; then echo "PyPI $v already published"; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          cmp snapshot/catalog.json python/src/cloudmail_mcp/catalog.json
+          cd python && uv build
+      - if: steps.b.outputs.skip != '1'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist
+
+  registry:
+    needs: [npm, pypi]
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish if new
+        run: |
+          set -euo pipefail
+          name="$(jq -r .name server.json)"; version="$(jq -r .version server.json)"
+          encoded="$(jq -rn --arg n "$name" '$n|@uri')"
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/${encoded}/versions/${version}")"
+          if [ "$code" = "200" ]; then echo "registry $version already published"; exit 0; fi
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
