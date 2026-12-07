@@ -8,7 +8,7 @@
   "mcpServers": {
     "cloudmail": {
       "command": "npx",
-      "args": ["-y", "cloudmail-mcp"],
+      "args": ["-y", "@cloudmail/email-mcp-server"],
       "env": {
         "CLOUDMAIL_URL": "https://mail.example.com",
         "CLOUDMAIL_TOKEN": "ttk_..."

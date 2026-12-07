@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes whatever version the registries do not have yet:
-#   npm   cloudmail-mcp        (trusted publishing, provenance)
+#   npm   @cloudmail/email-mcp-server(trusted publishing, provenance)
 #   PyPI  cloudmail-mcp        (trusted publishing)
 #   MCP   io.github.cloudmail-hq/email-mcp-server (GitHub Actions OIDC)
 # To release: bump package.json, python/src/cloudmail_mcp/_version.py and
@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           v="$(node -p 'require("./package.json").version')"
-          if npm view "cloudmail-mcp@$v" version >/dev/null 2>&1; then echo "npm $v already published"; exit 0; fi
+          if npm view "@cloudmail/email-mcp-server@$v" version >/dev/null 2>&1; then echo "npm $v already published"; exit 0; fi
           npm test
           npx -y npm@11 publish --provenance --access public
 

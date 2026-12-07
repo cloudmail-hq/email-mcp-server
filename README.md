@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/cloudmail-mcp"><img src="https://img.shields.io/npm/v/cloudmail-mcp?label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@cloudmail/email-mcp-server"><img src="https://img.shields.io/npm/v/@cloudmail/email-mcp-server?label=npm" alt="npm version" /></a>
   <a href="https://pypi.org/project/cloudmail-mcp/"><img src="https://img.shields.io/pypi/v/cloudmail-mcp?label=pypi" alt="PyPI version" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.cloudmail-hq/email-mcp-server"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.cloudmail--hq%2Femail--mcp--server-blue" alt="Official MCP Registry" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" /></a>
@@ -68,7 +68,7 @@ Works with every client that runs a command, including ones without OAuth suppor
   "mcpServers": {
     "cloudmail": {
       "command": "npx",
-      "args": ["-y", "cloudmail-mcp"],
+      "args": ["-y", "@cloudmail/email-mcp-server"],
       "env": {
         "CLOUDMAIL_URL": "https://mail.example.com",
         "CLOUDMAIL_TOKEN": "ttk_your_token"
@@ -93,7 +93,7 @@ Put that block in:
 **Claude Code:**
 
 ```bash
-claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOUDMAIL_TOKEN=ttk_your_token -- npx -y cloudmail-mcp
+claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOUDMAIL_TOKEN=ttk_your_token -- npx -y @cloudmail/email-mcp-server
 ```
 
 **VS Code** (`.vscode/mcp.json`, prompts for the token once and stores it securely):
@@ -107,7 +107,7 @@ claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOU
     "cloudmail": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "cloudmail-mcp"],
+      "args": ["-y", "@cloudmail/email-mcp-server"],
       "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "${input:cloudmail-token}" }
     }
   }
@@ -119,7 +119,7 @@ claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOU
 ```toml
 [mcp_servers.cloudmail]
 command = "npx"
-args = ["-y", "cloudmail-mcp"]
+args = ["-y", "@cloudmail/email-mcp-server"]
 env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_your_token" }
 ```
 
@@ -130,7 +130,7 @@ env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_your_
   "context_servers": {
     "cloudmail": {
       "command": "npx",
-      "args": ["-y", "cloudmail-mcp"],
+      "args": ["-y", "@cloudmail/email-mcp-server"],
       "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "ttk_your_token" }
     }
   }

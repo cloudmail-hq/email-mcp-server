@@ -17,7 +17,7 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: 'npx',
-      args: ['-y', 'cloudmail-mcp'],
+      args: ['-y', '@cloudmail/email-mcp-server'],
       env: { CLOUDMAIL_URL: config.cloudmailUrl, CLOUDMAIL_TOKEN: config.cloudmailToken }
     })
   exampleConfig:

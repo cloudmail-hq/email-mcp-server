@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Send and receive email on your own domain: read, search, draft, send, reply, forward and schedule mail with cloudmail, with sends held for your approval.",
   "mcpServers": {
-    "cloudmail": { "command": "npx", "args": ["-y", "cloudmail-mcp"] }
+    "cloudmail": { "command": "npx", "args": ["-y", "@cloudmail/email-mcp-server"] }
   },
   "settings": [
     { "name": "cloudmail URL", "description": "Your cloudmail deployment, for example https://mail.example.com", "envVar": "CLOUDMAIL_URL" },

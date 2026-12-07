@@ -10,7 +10,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "cloudmail-mcp",
+      "identifier": "@cloudmail/email-mcp-server",
       "version": "1.0.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [

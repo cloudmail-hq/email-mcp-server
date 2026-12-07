@@ -24,7 +24,7 @@ const VERSION = pkg.version;
 
 const HELP = `cloudmail-mcp ${VERSION} - email MCP server for cloudmail (stdio)
 
-Usage: npx -y cloudmail-mcp [--url https://mail.example.com]
+Usage: npx -y @cloudmail/email-mcp-server [--url https://mail.example.com]
 
 Environment:
   CLOUDMAIL_URL     Your cloudmail deployment (CLOUDMAIL_BASE_URL also works)

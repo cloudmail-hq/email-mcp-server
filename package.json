@@ -1,5 +1,5 @@
 {
-  "name": "cloudmail-mcp",
+  "name": "@cloudmail/email-mcp-server",
   "version": "1.0.0",
   "mcpName": "io.github.cloudmail-hq/email-mcp-server",
   "description": "Email MCP server for sending and receiving email from Claude, Cursor, VS Code, Kiro and any MCP client: read, search, draft, send, reply, forward and schedule mail on your own domain with cloudmail, with sends held for your approval.",
