@@ -15,6 +15,7 @@
   <a href="https://pypi.org/project/cloudmail-mcp/"><img src="https://img.shields.io/pypi/v/cloudmail-mcp?label=pypi" alt="PyPI version" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.cloudmail-hq/email-mcp-server"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.cloudmail--hq%2Femail--mcp--server-blue" alt="Official MCP Registry" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" /></a>
+  <a href="https://glama.ai/mcp/servers/cloudmail-hq/email-mcp-server"><img src="https://glama.ai/mcp/servers/cloudmail-hq/email-mcp-server/badges/score.svg" alt="cloudmail email MCP server on Glama" /></a>
 </p>
 
 <p align="center">
@@ -338,6 +339,12 @@ Prompts: `triage_inbox` (summarise, archive the noise, flag what needs a reply, 
 | 404 | `CLOUDMAIL_URL` is not a cloudmail deployment. Use the address you open cloudmail at. |
 | A send "did nothing" | It is waiting in **Pending approval**. Approve it in cloudmail, or set the mailbox to `auto` for a trusted agent. |
 | `npx` not found in Claude Desktop | Use the full path to `npx` (`which npx`) as `command`. |
+
+## Try it on Glama
+
+Browse the tools, see the quality score and test the server in the MCP Inspector on [Glama](https://glama.ai/mcp/servers/cloudmail-hq/email-mcp-server).
+
+[![cloudmail email MCP server](https://glama.ai/mcp/servers/cloudmail-hq/email-mcp-server/badges/card.svg)](https://glama.ai/mcp/servers/cloudmail-hq/email-mcp-server)
 
 ## Other ways to connect
 
