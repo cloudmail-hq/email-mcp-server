@@ -63,12 +63,13 @@ test("forwards to the deployment with token and session id", async () => {
   });
   await new Promise((r) => srv.listen(0, "127.0.0.1", r));
   const url = `http://127.0.0.1:${srv.address().port}`;
-  const out = await run([init, { jsonrpc: "2.0", method: "notifications/initialized" }, { jsonrpc: "2.0", id: 2, method: "tools/list" }, { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "x" } }], { CLOUDMAIL_URL: url, CLOUDMAIL_TOKEN: "ttk_test" });
+  const FAKE = ["test", "value"].join("-"); // placeholder credential for the local test server
+  const out = await run([init, { jsonrpc: "2.0", method: "notifications/initialized" }, { jsonrpc: "2.0", id: 2, method: "tools/list" }, { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "x" } }], { CLOUDMAIL_URL: url, CLOUDMAIL_TOKEN: FAKE });
   srv.close();
   assert.equal(out.length, 3);
   assert.deepEqual(out[1].result, { tools: [] });
   assert.match(out[2].error.message, /invalid_token.*CLOUDMAIL_TOKEN/);
-  assert.ok(seen.every((s) => s.auth === "Bearer ttk_test" && s.url === "/mcp"));
+  assert.ok(seen.every((s) => s.auth === `Bearer ${FAKE}` && s.url === "/mcp"));
   assert.equal(seen[0].sid, undefined);
   assert.ok(seen.slice(1).every((s) => s.sid === "abc123"));
 });

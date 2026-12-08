@@ -72,7 +72,7 @@ Works with every client that runs a command, including ones without OAuth suppor
       "args": ["-y", "@cloudmail/email-mcp-server"],
       "env": {
         "CLOUDMAIL_URL": "https://mail.example.com",
-        "CLOUDMAIL_TOKEN": "ttk_your_token"
+        "CLOUDMAIL_TOKEN": "ttk_..."
       }
     }
   }
@@ -94,7 +94,7 @@ Put that block in:
 **Claude Code:**
 
 ```bash
-claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOUDMAIL_TOKEN=ttk_your_token -- npx -y @cloudmail/email-mcp-server
+claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOUDMAIL_TOKEN=ttk_... -- npx -y @cloudmail/email-mcp-server
 ```
 
 **VS Code** (`.vscode/mcp.json`, prompts for the token once and stores it securely):
@@ -121,7 +121,7 @@ claude mcp add cloudmail --env CLOUDMAIL_URL=https://mail.example.com --env CLOU
 [mcp_servers.cloudmail]
 command = "npx"
 args = ["-y", "@cloudmail/email-mcp-server"]
-env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_your_token" }
+env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_..." }
 ```
 
 **Zed** (`settings.json`):
@@ -132,7 +132,7 @@ env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_your_
     "cloudmail": {
       "command": "npx",
       "args": ["-y", "@cloudmail/email-mcp-server"],
-      "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "ttk_your_token" }
+      "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "ttk_..." }
     }
   }
 }
@@ -146,7 +146,7 @@ env = { CLOUDMAIL_URL = "https://mail.example.com", CLOUDMAIL_TOKEN = "ttk_your_
     "cloudmail": {
       "command": "uvx",
       "args": ["cloudmail-mcp"],
-      "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "ttk_your_token" }
+      "env": { "CLOUDMAIL_URL": "https://mail.example.com", "CLOUDMAIL_TOKEN": "ttk_..." }
     }
   }
 }
@@ -164,7 +164,7 @@ For clients that take a URL and headers but don't do OAuth:
     "cloudmail": {
       "type": "http",
       "url": "https://mail.example.com/mcp",
-      "headers": { "Authorization": "Bearer ttk_your_token" }
+      "headers": { "Authorization": "Bearer ttk_..." }
     }
   }
 }
