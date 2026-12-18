@@ -6,6 +6,8 @@
 
 <h1 align="center">cloudmail Email MCP Server: send and receive email from Claude, Cursor and any AI agent</h1>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cloudmail-hq-email-mcp-server-6041891c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cloudmail-hq-email-mcp-server-6041891c)
+
 <p align="center">
   <strong>An email MCP server for your own domain. Let Claude, Cursor, VS Code, Kiro, Windsurf, Codex or your own agent read, search, draft, send, reply, forward and schedule email, with every send waiting for your approval.</strong>
 </p>
